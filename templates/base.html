@@ -5,12 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08101c">
   <meta name="description" content="{% block meta_description %}Python development and data analytics portfolio of Soban Khan.{% endblock %}">
-  <title>{% block title %}Soban Khan — Python Developer & Data Analyst{% endblock %}</title>
+  <title>{% block title %}Soban Khan — {{ hero_title }}{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=3">
+  <style>
+    html.hero-intro-pending .site-header,
+    html.hero-intro-pending #home .hero-copy,
+    html.hero-intro-pending #home .hero-stats,
+    html.hero-intro-pending .skill-marquee,
+    html.hero-intro-pending #home .hero-bg-overlay,
+    .hero.is-intro-stage .hero-copy,
+    .hero.is-intro-stage .hero-stats,
+    .hero.is-intro-stage .hero-bg-overlay {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    html.hero-intro-pending .hero.is-intro-stage ~ .skill-marquee {
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+  </style>
+  <script>
+    if (!window.location.hash || window.location.hash === "#home") {
+      document.documentElement.classList.add("hero-intro-pending");
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>

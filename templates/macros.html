@@ -10,15 +10,15 @@
   <article class="project-card reveal-on-scroll">
     <a class="project-image-link" href="{{ url_for('project_detail', slug=project.slug) }}" aria-label="View {{ project.short_title }}">
       {% if project.image_available %}
-        <img class="project-image" src="{{ url_for('static', filename=project.image) }}" alt="Dashboard preview rendered from the supplied PDF for {{ project.short_title }}" loading="lazy">
+        <img class="project-image" src="{{ url_for('static', filename=project.image) }}" alt="Preview for {{ project.short_title }}" loading="lazy">
       {% else %}
         <div class="image-unavailable">
-          <span class="pdf-preview-badge" aria-hidden="true">PDF</span>
+          <span class="pdf-preview-badge" aria-hidden="true">{{ project.category_label }}</span>
           <span>{{ project.short_title }}</span>
-          <small>{% if project.pdf_available %}Embedded dashboard available{% else %}Dashboard file unavailable{% endif %}</small>
+          <small>{% if project.pdf_available %}Embedded dashboard available{% elif project.live_url %}Live app link available{% else %}Local Python &amp; Flask app · Explore details{% endif %}</small>
         </div>
       {% endif %}
-      <span class="image-index">0{{ index }}</span>
+      <span class="image-index">{{ project.number }}</span>
       <span class="image-arrow" aria-hidden="true">↗</span>
     </a>
     <div class="project-card-content">
